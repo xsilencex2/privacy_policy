@@ -1,0 +1,140 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Политика конфиденциальности</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h1, h2 {
+            color: #2c3e50;
+        }
+        p {
+            margin-bottom: 15px;
+        }
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Политика конфиденциальности</h1>
+        <p>Дата вступления в силу: 14 августа 2025 года</p>
+
+        <p>Мы, команда приложения Velik (далее — «Приложение»), ценим доверие пользователей и стремимся защищать вашу конфиденциальность. Настоящая Политика конфиденциальности описывает, как мы собираем, используем, храним и защищаем ваши персональные данные при использовании приложения Velik для доставки продуктов.</p>
+
+        <h2>1. Какую информацию мы собираем</h2>
+        <p>Мы можем собирать следующие типы данных:</p>
+        <ul>
+            <li><strong>Личные данные:</strong> Имя, адрес электронной почты, номер телефона, адрес доставки, которые вы предоставляете при регистрации или оформлении заказа.</li>
+            <li><strong>Платежная информация:</strong> Данные о способах оплаты (например, последние четыре цифры карты), обрабатываемые через защищенные платежные системы. Мы не храним полные данные вашей карты.</li>
+            <li><strong>Данные об использовании:</strong> Информация о том, как вы взаимодействуете с Приложением, включая историю заказов, предпочтения, поисковые запросы и просмотренные товары.</li>
+            <li><strong>Технические данные:</strong> IP-адрес, тип устройства, операционная система, версия приложения, данные геолокации (если вы дали разрешение).</li>
+        </ul>
+
+        <h2>2. Как мы используем ваши данные</h2>
+        <p>Собранные данные используются для:</p>
+        <ul>
+            <li>Обработки и доставки ваших заказов.</li>
+            <li>Улучшения функциональности Приложения и персонализации пользовательского опыта.</li>
+            <li>Отправки уведомлений о статусе заказа, акциях или обновлениях (с вашего согласия).</li>
+            <li>Обеспечения безопасности и предотвращения мошенничества.</li>
+            <li>Соответствия законодательным требованиям.</li>
+        </ul>
+
+        <h2>3. Передача данных третьим лицам</h2>
+        <p>Мы не продаем и не передаем ваши персональные данные третьим лицам, за исключением случаев:</p>
+        <ul>
+            <li>Передачи данных партнерам, участвующим в выполнении заказа (например, курьерским службам или платежным системам).</li>
+            <li>Когда это требуется по закону или для защиты наших прав.</li>
+            <li>Анонимизированных данных для аналитических целей (без идентификации личности).</li>
+        </ul>
+
+        <h2>4. Хранение и защита данных</h2>
+        <p>Мы применяем современные меры безопасности для защиты ваших данных, включая шифрование и безопасные серверы. Данные хранятся только в течение периода, необходимого для выполнения целей, указанных в этой Политике, или в соответствии с требованиями законодательства.</p>
+
+        <h2>5. Ваши права</h2>
+        <p>Вы имеете право:</p>
+        <ul>
+            <li>Запрашивать доступ к вашим персональным данным.</li>
+            <li>Требовать исправления или удаления данных.</li>
+            <li>Ограничить или возражать против обработки данных.</li>
+            <li>Отозвать согласие на обработку данных (где применимо).</li>
+        </ul>
+        <p>Для реализации этих прав свяжитесь с нами по адресу: <a href="mailto:azimjondeveloper@gmail.com">azimjondeveloper@gmail.com</a>.</p>
+
+        <h2>6. Использование файлов cookie</h2>
+        <p>Приложение может использовать файлы cookie и аналогичные технологии для улучшения работы сервиса. Вы можете отключить cookie в настройках вашего устройства, но это может повлиять на функциональность Приложения.</p>
+
+        <h2>7. Изменения в Политике конфиденциальности</h2>
+        <p>Мы можем обновлять эту Политику в случае изменения законодательства или функциональности Приложения. Обновленная версия будет опубликована в Приложении с указанием даты вступления в силу.</p>
+
+        <h2>8. Контактная информация</h2>
+        <p>Если у вас есть вопросы или предложения по поводу нашей Политики конфиденциальности, пожалуйста, свяжитесь с нами:</p>
+        <p>Email: <a href="mailto:azimjondeveloper@gmail.com">azimjondeveloper@gmail.com</a><br>
+        Адрес: Город Худжанд, Таджикистан<br>
+        Телефон: <a href="tel:+992800085000">+992 80 008 5000</a></p>
+
+        <p>Спасибо, что выбираете Velik!</p>
+    </div>
+</body>
+</html>
